@@ -7,7 +7,7 @@ require_once __DIR__ . '/../lib/decisions.php';
 require_once __DIR__ . '/../rabbit/rabbitMQLib.inc';
 $clusters = require __DIR__ . '/../config/clusters.php';
 
-
+const MQ_DIR = __DIR__ . '/../rabbit';
 
 function lookup(mysqli $db, int $version): ?array {
     $stmt = $db->prepare("select file_path, checksum from packages where version = ? limit 1");
@@ -16,7 +16,7 @@ function lookup(mysqli $db, int $version): ?array {
     $stmt->bind_result($file_path, $checksum);
     $fetched = $stmt->fetch();
     $stmt->close();
-    if (fetched && isset($file_path) && isset($checksum))
+    if ($fetched && isset($file_path) && isset($checksum))
     {
         return [
             'file_path' => $file_path,
@@ -25,6 +25,8 @@ function lookup(mysqli $db, int $version): ?array {
     }
     return null;
 }
+$oldDir = getcwd();
+chdir(MQ_DIR);
 $db = getDB();
 foreach ($clusters as $env => $config)
 {
@@ -32,7 +34,7 @@ foreach ($clusters as $env => $config)
     {
         continue;
     }
-    $client = new rabbitMQClient('deploy.ini', 'packageDeploy', ['VHOST' => $config['scp_host']]);
+    $client = new rabbitMQClient('deploy.ini', 'packageDeploy', ['VHOST' => $env]);
     $reply = $client->send_request(['version' => 0]);
     if (!is_array($reply) || $reply['status'] !== 'success')
     {
@@ -72,4 +74,5 @@ foreach ($clusters as $env => $config)
         echo "v$target failed send to $env. " . $reply['message'] . "\n";
     }
 }
-
+chdir($oldDir);
+$db->close();

@@ -50,8 +50,10 @@ function applyToSelf(int $version, string $file_path): array {
 function applyToSiblings(int $version, string $checksum, string $file_path): array {
     if (!is_file(CLUSTER))
     {
-        'status' => 'error',
-        'message' => "cluster file not present"
+        return [
+            'status' => 'error',
+            'message' => "cluster file not present"
+        ];
     }
     $config = require CLUSTER;
     $broker = $config['broker'];
@@ -80,7 +82,7 @@ function applyToSiblings(int $version, string $checksum, string $file_path): arr
 
         }
         catch (Throwable $e){
-            $failures[] = $sibling['section'] . ' (' . $e->getMessage() . ')'
+            $failures[] = $sibling['section'] . ' (' . $e->getMessage() . ')';
         }
 
     }
@@ -134,7 +136,7 @@ function deploy($request): array {
     {
         return [
             'status' => 'error',
-            'version' => '$version',
+            'version' => $version,
             'message' => "hub updated to v$version, but " . $distrib['message']
         ];
     }
