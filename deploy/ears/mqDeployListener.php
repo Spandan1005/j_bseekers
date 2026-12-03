@@ -56,7 +56,7 @@ function applyToSiblings(int $version, string $checksum, string $file_path): arr
         ];
     }
     $config = require CLUSTER;
-    $broker = $config['broker'];
+    $broker = require __DIR__ '/../../RabbitMQ/rabbitCreds.php'; // I was duplicating credentials like a buffoon so I had to change this
     $failures = array();
 
     foreach ($config['siblings'] as $sibling)
