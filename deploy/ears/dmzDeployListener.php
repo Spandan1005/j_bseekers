@@ -12,9 +12,9 @@ require_once __DIR__ . '/../rabbit/get_host_info.inc';
 require_once __DIR__ . '/../rabbit/rabbitMQLib.inc';
 
 // ^ file ref
-const REPO = '/home/evans-mensah/J_bseekers/j_bseekers';
+const REPO = '/home/evans-mensah/J_bseekers/j_bseekers'; //Evans 12/03/26 Verified file path, everything is good. 
 const V_FILE = REPO . '/VERSION';
-const STORAGE = '/home/evans-mensah/Downloads';
+const STORAGE = '/home/evans-mensah/Downloads'; //all good
 const INSTALL = __DIR__ . '/../bin/install.sh';
 
 // ^^ EVANS you need to change these for the dmz.
