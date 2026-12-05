@@ -4,9 +4,9 @@
 # AG 12/4 needed to make a lot of changes to this to solve scp issues.
 set -euo pipefail
 
-if [ "$#" -ne 5 ];
+if [ "$#" -ne 2 ];
 then
-    echo "usage: buildPackage.sh <version> <src-dir> <user> <target-host> <dest-dir>" >&2
+    echo "usage: buildPackage.sh <version> <src-dir>" >&2
     exit 2
 fi
 #my_dir=`dirname "$0"`
@@ -16,9 +16,9 @@ cd "$my_dir"
 version="$1"
 #repo="$2"
 src_dir="$2"
-user="$3"
-target_host="$4"
-dest_dir="$5"
+user="j_bsvc"
+target_host="deployment"
+dest_dir="/home/ajg42/Downloads"
 
 mkdir -p "$src_dir"
 tarball="$src_dir/v$version.tar.gz"
