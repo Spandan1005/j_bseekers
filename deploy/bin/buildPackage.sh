@@ -9,8 +9,10 @@ then
     echo "usage: buildPackage.sh <version> [src-dir] <user> [target-host] <dest-dir>" >&2
     exit 2
 fi
-my_dir=`dirname "$0"`
-cd $my_dir
+#my_dir=`dirname "$0"`
+#cd $my_dir
+my_dir="$(cd "$(dirname "$0")" && pwd)"
+cd "$my_dir"
 version="$1"
 #repo="$2"
 src_dir="$2"
@@ -20,14 +22,14 @@ dest_dir="$5"
 
 mkdir -p "$src_dir"
 tarball="$src_dir/v$version.tar.gz"
-
-git -C "$my_dir" archive --format=tar.gz -o "$tarball" HEAD
+#-C "$my_dir/../.." -- I don't think we need this for git to find repo but I have it in case we need it
+git archive --format=tar.gz -o "$tarball" HEAD
 sha256sum "$tarball" | awk '{print $1}' > "$tarball.sha256"
-$sum=`sha256sum "$tarball"`
+$sum="$(cat "$tarball.sha256")"
 
 echo "built $tarball"
 
-echo "sha256 $(cat "$tarball.sha256")"
+echo "sha256 $sum"
 
 
 ###### this is the part where we send it to the deployment machine
@@ -35,10 +37,7 @@ echo "sha256 $(cat "$tarball.sha256")"
 scp -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$tarball" "$user@$target_host:$dest_dir"
 echo "sent to $user@$target_host:$dest_dir"
 
-$code='require "../lib/request.php"; '
-$code+="send_request(['type'=>'deploy', 'version' => '$version', 'checksum' => '$sum']);"
-
-php -r "$code"
+php -r "notify.php" "$version" "sum"
 # if [ -z "$version" ];
 # then
 #     echo "usage: buildPackage.sh <version> [output-dir]" >&2
