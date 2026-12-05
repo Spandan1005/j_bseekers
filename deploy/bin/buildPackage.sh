@@ -6,7 +6,7 @@ set -euo pipefail
 
 if [ "$#" -ne 5 ];
 then
-    echo "usage: buildPackage.sh <version> [src-dir] <user> [target-host] <dest-dir>" >&2
+    echo "usage: buildPackage.sh <version> <src-dir> <user> <target-host> <dest-dir>" >&2
     exit 2
 fi
 #my_dir=`dirname "$0"`
@@ -25,7 +25,7 @@ tarball="$src_dir/v$version.tar.gz"
 #-C "$my_dir/../.." -- I don't think we need this for git to find repo but I have it in case we need it
 git archive --format=tar.gz -o "$tarball" HEAD
 sha256sum "$tarball" | awk '{print $1}' > "$tarball.sha256"
-$sum="$(cat "$tarball.sha256")"
+sum="$(cat "$tarball.sha256")"
 
 echo "built $tarball"
 
@@ -37,7 +37,7 @@ echo "sha256 $sum"
 scp -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$tarball" "$user@$target_host:$dest_dir"
 echo "sent to $user@$target_host:$dest_dir"
 
-php -r "notify.php" "$version" "sum"
+php "$my_dir/../lib/notify.php" "$version" "$sum"
 # if [ -z "$version" ];
 # then
 #     echo "usage: buildPackage.sh <version> [output-dir]" >&2
