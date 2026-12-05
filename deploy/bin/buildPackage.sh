@@ -1,26 +1,56 @@
 #!/usr/bin/bash
+
+
+# AG 12/4 needed to make a lot of changes to this to solve scp issues.
 set -euo pipefail
 
-version="$1"
-repo="$2"
-
-if [ -z "$version" ];
+if [ "$#" -ne 5 ];
 then
-    echo "usage: buildPackage.sh <version> [output-dir]" >&2
+    echo "usage: buildPackage.sh <version> [src-dir] <user> [target-host] <dest-dir>" >&2
     exit 2
 fi
+my_dir=`dirname "$0"`
+cd $my_dir
+version="$1"
+#repo="$2"
+src_dir="$2"
+user="$3"
+target_host="$4"
+dest_dir="$5"
 
-if [ -z "$repo" ];
-then
-    repo="."
-fi
+mkdir -p "$src_dir"
+tarball="$src_dir/v$version.tar.gz"
 
-mkdir -p "$repo"
-tarball="$repo/v$version.tar.gz"
-
-git archive --format=tar.gz -o "$tarball" HEAD
-
+git -C "$my_dir" archive --format=tar.gz -o "$tarball" HEAD
 sha256sum "$tarball" | awk '{print $1}' > "$tarball.sha256"
 
 echo "built $tarball"
 echo "sha256 $(cat "$tarball.sha256")"
+
+
+###### this is the part where we send it to the deployment machine
+
+scp -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$tarball" "$user@$target_host:$dest_dir"
+echo "sent to $user@$target_host:$dest_dir"
+
+php "$my_dir/../lib/notify.php" "$version" "$(cat "$tarball.sha256")"
+# if [ -z "$version" ];
+# then
+#     echo "usage: buildPackage.sh <version> [output-dir]" >&2
+#     exit 2
+# fi
+#
+# if [ -z "$repo" ];
+# then
+#     repo="."
+# fi
+
+# mkdir -p "$repo"
+# tarball="$repo/v$version.tar.gz"
+#
+# git archive --format=tar.gz -o "$tarball" HEAD
+#
+# sha256sum "$tarball" | awk '{print $1}' > "$tarball.sha256"
+#
+# echo "built $tarball"
+# echo "sha256 $(cat "$tarball.sha256")"
