@@ -23,8 +23,10 @@ tarball="$src_dir/v$version.tar.gz"
 
 git -C "$my_dir" archive --format=tar.gz -o "$tarball" HEAD
 sha256sum "$tarball" | awk '{print $1}' > "$tarball.sha256"
+$sum=`sha256sum "$tarball"`
 
 echo "built $tarball"
+
 echo "sha256 $(cat "$tarball.sha256")"
 
 
@@ -33,7 +35,10 @@ echo "sha256 $(cat "$tarball.sha256")"
 scp -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$tarball" "$user@$target_host:$dest_dir"
 echo "sent to $user@$target_host:$dest_dir"
 
-php "$my_dir/../lib/notify.php" "$version" "$(cat "$tarball.sha256")"
+$code='require "../lib/request.php"; '
+$code+="send_request(['type'=>'deploy', 'version' => '$version', 'checksum' => '$sum']);"
+
+php -r "$code"
 # if [ -z "$version" ];
 # then
 #     echo "usage: buildPackage.sh <version> [output-dir]" >&2
