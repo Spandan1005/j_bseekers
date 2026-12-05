@@ -55,7 +55,7 @@ foreach ($clusters as $env => $config)
         echo "v$target missing from table/filesys for $env";
         continue;
     }
-    $dest = $config['scp_user'] . '@' . $config['scp_host'] . ':' . $config['storage'] . '/';
+    $dest = 'j_bsvc@' . $config['scp_host'] . ':' . $config['storage'] . '/';
     $cmd = 'scp ' . escapeshellarg($package['file_path']) . ' ' . escapeshellarg($dest);
     exec($cmd . ' 2>&1', $out, $exit);
     if ($exit !== 0)

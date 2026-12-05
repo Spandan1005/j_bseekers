@@ -2,13 +2,12 @@
 // 10/15/2026 Andrew Galella - building db side request.php off of Kurt and Spandan's
 // backend.php from the frontend.
 
-
 //All te file paths to directory and the ini file - Spandan Patel 9/29/26
 const MQ_DIR = __DIR__ . '/../rabbit';
 
 //defining requests - Spandan Ptel 9/29/26
 const MQ_ROUTES = [
-'deploy' => ['deploy.ini', 'packageDeploy']
+'deploy' => ['deploy.ini', 'packageSubmit']
 ];
 
 function mq_error($message) {
