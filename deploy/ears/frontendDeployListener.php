@@ -15,7 +15,7 @@ require_once __DIR__ . '/../rabbit/rabbitMQLib.inc';
 const REPO = '/home/kurt-castro/j_bseekers';
 const V_FILE = REPO . '/VERSION';
 const STORAGE = '/home/kurt-castro/Downloads';
-const INSTALL = __DIR__ . '/../bin/install.sh';
+const INSTALL = __DIR__ . '/../bin/install_test.sh';
 
 // ^^ KURT you need to change these for frontend.
 

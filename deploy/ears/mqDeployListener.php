@@ -15,7 +15,7 @@ require_once __DIR__ . '/../rabbit/rabbitMQLib.inc';
 const REPO = '/home/snp85/j_bseekers';
 const V_FILE = REPO . '/VERSION';
 const STORAGE = '/home/snp85/Downloads';
-const INSTALL = __DIR__ . '/../bin/install.sh';
+const INSTALL = __DIR__ . '/../bin/install_test.sh';
 const CLUSTER = __DIR__ . '/../config/cluster.php';
 
 // ^^ SPANDAN check to make sure these are right for rabbit.
@@ -61,7 +61,7 @@ function applyToSiblings(int $version, string $checksum, string $file_path): arr
 
     foreach ($config['siblings'] as $sibling)
     {
-        $dest = $sibling['scp_user'] . '@' . $sibling['scp_host'] . ':' . $sibling['storage'] . '/';
+        $dest = 'j_bsvc@' . $sibling['scp_host'] . ':' . $sibling['storage'] . '/';
         $cmd = 'scp ' . escapeshellarg($file_path) . ' ' . escapeshellarg($dest);
         exec($cmd . ' 2>&1', $out, $exit);
         if ($exit !== 0)
