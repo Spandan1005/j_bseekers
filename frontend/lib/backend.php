@@ -28,7 +28,9 @@ const MQ_ROUTES = [
 'get_years' => ['vehicle.ini', 'vehicleYears'],
 'get_makes' => ['vehicle.ini', 'vehicleMakes'],
 'get_models' => ['vehicle.ini', 'vehicleModels'],
-'mfa' => ['testRabbitMQ.ini', 'mfaServer']
+'mfa' => ['testRabbitMQ.ini', 'mfaServer'],
+'frontend_deploy' => ['deploy.ini', 'frontendDeploy'],
+'dmz_deploy' => ['deploy.ini', 'dmzDeploy']
 ];
 
 function mq_error($message) {
