@@ -12,4 +12,9 @@ $resp = send_request([
     'version' => $version,
     'checksum' => $checksum
 ]);
-echo "status: $status, message: $message";
+echo "status: {$resp['status']}, message: {$resp['message']}";
+
+if ($resp['status'] !== 'success')
+{
+    exit 1;
+}
