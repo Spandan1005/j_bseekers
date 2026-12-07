@@ -62,7 +62,7 @@ function applyToSiblings(int $version, string $checksum, string $file_path): arr
     foreach ($config['siblings'] as $sibling)
     {
         $dest = 'j_bsvc@' . $sibling['scp_host'] . ':' . $sibling['storage'] . '/';
-        $cmd = 'scp ' . escapeshellarg($file_path) . ' ' . escapeshellarg($dest);
+        $cmd = 'scp -o BatchMode=yes -o StrictHostKeyChecking=accept-new ' . escapeshellarg($file_path) . ' ' . escapeshellarg($dest);
         exec($cmd . ' 2>&1', $out, $exit);
         if ($exit !== 0)
         {
