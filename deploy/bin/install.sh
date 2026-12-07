@@ -42,7 +42,7 @@ rm -rf "$temp"
 mkdir -p "$temp"
 tar -xvzf "$tarball" -C "$temp"
 
-rsync -a --delete --exclude-from="$exclude" "$temp"/ "$repo"/
+rsync -rlpt --chmod=Dg+ws --delete --exclude-from="$exclude" "$temp"/ "$repo"/
 
 rm -rf "$temp"
 
