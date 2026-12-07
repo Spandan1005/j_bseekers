@@ -7,8 +7,8 @@
 // __DIR__ makes sure the file seeks the other files starting from
 // its own starting directory.
 
-require_once __DIR__ . '/../../RabbitMQ/rabbit/path.inc';
-require_once __DIR__ . '/../../RabbitMQ/rabbit/get_host_info.inc';
+require_once __DIR__ . '/../../RabbitMQ/path.inc';
+require_once __DIR__ . '/../../RabbitMQ/get_host_info.inc';
 require_once __DIR__ . '/../../RabbitMQ/rabbitMQLib.inc';
 
 // ^ file ref
