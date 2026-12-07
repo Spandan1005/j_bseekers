@@ -24,7 +24,7 @@ function checkSubmissions($request): array {
 
 
     if ($version <= 0 || $checksum === '') {
-        //echo "All field are required.";
+        echo "All field are required.";
         return [
             'status' => 'error',
             'message' => 'All field are required.'
@@ -33,7 +33,7 @@ function checkSubmissions($request): array {
     $file_path = STORAGE . '/v' . $version . '.tar.gz';
     if (!is_file($file_path))
     {
-        //echo "package $file_path is not there yet.";
+        echo "package $file_path is not there yet.";
         return [
             'status' => 'error',
             'message' => "package $file_path is not there yet."
@@ -41,7 +41,7 @@ function checkSubmissions($request): array {
     }
     if (!hash_equals($checksum, hash_file('sha256', $file_path)))
     {
-        //echo "hash mismatch";
+        echo "hash mismatch";
         return [
             'status' => 'error',
             'message' => 'hashes did not match.'
@@ -50,7 +50,7 @@ function checkSubmissions($request): array {
     // ^^^ check that the file is actually there and matches the checksum we were given
 
 
-    //echo "made it to try block";
+    echo "made it to try block";
     try {
         // insert the new package as an untested entry in the database.
         $db = getDB();
