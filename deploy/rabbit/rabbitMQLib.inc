@@ -30,6 +30,7 @@ class rabbitMQServer
 	private $routing_key = '*';
 	private $exchange_type = "topic";
 	private $auto_delete = false;
+	private $TLS_CA = null;
 
 	function __construct($machine, $server = "rabbitMQ", $overrides = [])
 	{
@@ -188,6 +189,7 @@ class rabbitMQClient
 	private $routing_key = '*';
 	private $response_queue = array();
 	private $exchange_type = "topic";
+	private $TLS_CA = null;
 
 	function __construct($machine, $server = "rabbitMQ", $overrides = [])
 	{
