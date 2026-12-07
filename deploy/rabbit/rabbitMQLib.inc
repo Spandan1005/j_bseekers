@@ -9,7 +9,7 @@ function applyTls(array $params, $cert = null) {
 		$creds = require __DIR__ . '/rabbitCreds.php'; //using same convetion to refer to rabbit creds to get MQ deets
 		$cert = $creds['TLS_CA'];
 	}
-	if (!empty($creds['TLS_CA'])) { //applkying the TLS cert here
+	if (!empty($cert)) { //applkying the TLS cert here
 		$params['port'] = 5671; //chanigng to port 5671
 		$params['cacert'] = $cert; //talkin about the CA as mentioned earlier thats issued through rabbit to all machines
 		$params['verify'] = true;
@@ -30,7 +30,7 @@ class rabbitMQServer
 	private $routing_key = '*';
 	private $exchange_type = "topic";
 	private $auto_delete = false;
-	private $TLS_CA = null;
+	private $TLS_CA;
 
 	function __construct($machine, $server = "rabbitMQ", $overrides = [])
 	{
@@ -189,7 +189,7 @@ class rabbitMQClient
 	private $routing_key = '*';
 	private $response_queue = array();
 	private $exchange_type = "topic";
-	private $TLS_CA = null;
+	private $TLS_CA;
 
 	function __construct($machine, $server = "rabbitMQ", $overrides = [])
 	{
