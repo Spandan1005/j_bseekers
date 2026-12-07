@@ -17,7 +17,7 @@ version="$1"
 #repo="$2"
 src_dir="$2"
 user="j_bsvc"
-target_host="deployment"
+target_host=100.95.216.148
 dest_dir="/home/ajg42/Downloads"
 
 mkdir -p "$src_dir"
