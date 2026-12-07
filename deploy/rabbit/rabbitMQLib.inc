@@ -3,11 +3,15 @@
 require_once('get_host_info.inc');
 
 //adding in a TLS block to encorporate tls stuff - SP 11/12
-function applyTls(array $params) {
-	$creds = require __DIR__ . '/rabbitCreds.php'; //using same convetion to refer to rabbit creds to get MQ deets
+function applyTls(array $params, $cert = null) {
+	if ($cert === null)
+	{
+		$creds = require __DIR__ . '/rabbitCreds.php'; //using same convetion to refer to rabbit creds to get MQ deets
+		$cert = $creds['TLS_CA'];
+	}
 	if (!empty($creds['TLS_CA'])) { //applkying the TLS cert here
 		$params['port'] = 5671; //chanigng to port 5671
-		$params['cacert'] = $creds['TLS_CA']; //talkin about the CA as mentioned earlier thats issued through rabbit to all machines 
+		$params['cacert'] = $cert; //talkin about the CA as mentioned earlier thats issued through rabbit to all machines
 		$params['verify'] = true;
 	}
 	return $params;
@@ -47,6 +51,7 @@ class rabbitMQServer
 		$this->VHOST = $creds['VHOST'];
 		$this->BROKER_HOST = $creds['BROKER_HOST']; //added this in prior to db merge and changed it to localhost SP 11/10
 		$this->BROKER_PORT = $creds['BROKER_PORT']; // AG 11/12 trying to add SSL/TLS
+		$this->TLS_CA = $creds['TLS_CA'];
 
 		if (isset( $this->machine[$server]["EXCHANGE_TYPE"]))
 		{
@@ -96,7 +101,7 @@ class rabbitMQServer
       $params['vhost'] = $this->VHOST;
 
       			//adding in for tls block SP 11/12
-      			$params = applyTls($params);
+      			$params = applyTls($params, $this->TLS_CA);
       			$conn = new AMQPConnection($params);
 			$conn->connect();
 			$channel = new AMQPChannel($conn);
@@ -141,7 +146,7 @@ class rabbitMQServer
       $params['vhost'] = $this->VHOST;
       			
       			//adding in this for tls block
-      			$params = applyTls($params);
+      			$params = applyTls($params, $this->TLS_CA);
       			$conn = new AMQPConnection($params);
 			$conn->connect();
 
@@ -204,6 +209,7 @@ class rabbitMQClient
 		$this->VHOST = $creds['VHOST'];
 		$this->BROKER_HOST = $creds['BROKER_HOST']; //added in this line prior to db merge so it references localhost SP 11/10
 		$this->BROKER_PORT = $creds['BROKER_PORT']; // AG 11/12 trying to add SSL/TLS
+		$this->TLS_CA = $creds['TLS_CA'];
 
 		if (isset( $this->machine[$server]["EXCHANGE_TYPE"]))
 		{
@@ -255,7 +261,7 @@ class rabbitMQClient
       $params['vhost'] = $this->VHOST;
 
       			//adding this line in as well for the tls block above SP 11/12
-      			$params = applyTls($params);
+      			$params = applyTls($params, $this->TLS_CA);
       			$conn = new AMQPConnection($params);
 			$conn->connect();
 
@@ -309,7 +315,7 @@ class rabbitMQClient
       $params['vhost'] = $this->VHOST;
       			
       			//adding this line in to correspond with the new Tls addition above SP 11/12
-      			$params = applyTls($params);
+      			$params = applyTls($params, $this->TLS_CA);
       			$conn = new AMQPConnection($params);
 			$conn->connect();
 			$channel = new AMQPChannel($conn);
