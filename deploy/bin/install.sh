@@ -40,9 +40,9 @@ esac
 temp="/tmp/j_bseekers"
 rm -rf "$temp"
 mkdir -p "$temp"
-tar -xvzf "$tarball" -C "$temp"
+tar -xzf "$tarball" -C "$temp"
 
-rsync -rlpt --chmod=Dg+ws --delete --exclude-from="$exclude" "$temp"/ "$repo"/
+rsync -rlptO --chmod=Dg+ws --delete --exclude-from="$exclude" "$temp"/ "$repo"/
 
 rm -rf "$temp"
 
