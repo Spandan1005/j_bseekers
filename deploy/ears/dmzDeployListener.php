@@ -15,7 +15,7 @@ require_once __DIR__ . '/../../RabbitMQ/rabbitMQLib.inc';
 const REPO = '/home/evans-mensah/J_bseekers/j_bseekers';
 const V_FILE = REPO . '/VERSION';
 const STORAGE = '/home/evans-mensah/Downloads';
-const INSTALL = __DIR__ . '/../bin/install_test.sh';
+const INSTALL = __DIR__ . '/../bin/install.sh';
 
 // ^^ EVANS you need to change these for the dmz.
 
