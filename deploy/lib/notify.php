@@ -7,8 +7,9 @@ require_once __DIR__ . '/request.php';
 $version = (int)$argv[1];
 $checksum = $argv[2];
 
-return send_request([
+$resp = send_request([
     'type' => 'deploy',
     'version' => $version,
     'checksum' => $checksum
 ]);
+echo "status: $status, message: $message";
