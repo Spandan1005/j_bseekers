@@ -56,7 +56,7 @@ foreach ($clusters as $env => $config)
         continue;
     }
     $dest = 'j_bsvc@' . $config['scp_host'] . ':' . $config['storage'] . '/';
-    $cmd = 'scp ' . escapeshellarg($package['file_path']) . ' ' . escapeshellarg($dest);
+    $cmd = 'scp -o BatchMode=yes -o StrictHostKeyChecking=accept-new ' . escapeshellarg($package['file_path']) . ' ' . escapeshellarg($dest);
     exec($cmd . ' 2>&1', $out, $exit);
     if ($exit !== 0)
     {

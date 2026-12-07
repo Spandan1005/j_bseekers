@@ -13,7 +13,7 @@ require_once __DIR__ . '/../rabbit/rabbitMQLib.inc';
 require_once __DIR__ . '/../lib/database.php';
 
 // ^ file ref
-const STORAGE = '/home/ajg42/Downloads/packages';
+const STORAGE = '/home/ajg42/Downloads';
 
 function checkSubmissions($request): array {
     $version = $request['version'];
@@ -24,6 +24,7 @@ function checkSubmissions($request): array {
 
 
     if ($version <= 0 || $checksum === '') {
+        //echo "All field are required.";
         return [
             'status' => 'error',
             'message' => 'All field are required.'
@@ -32,6 +33,7 @@ function checkSubmissions($request): array {
     $file_path = STORAGE . '/v' . $version . '.tar.gz';
     if (!is_file($file_path))
     {
+        //echo "package $file_path is not there yet.";
         return [
             'status' => 'error',
             'message' => "package $file_path is not there yet."
@@ -39,6 +41,7 @@ function checkSubmissions($request): array {
     }
     if (!hash_equals($checksum, hash_file('sha256', $file_path)))
     {
+        //echo "hash mismatch";
         return [
             'status' => 'error',
             'message' => 'hashes did not match.'
