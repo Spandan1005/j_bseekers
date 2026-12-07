@@ -23,7 +23,7 @@ dest_dir="/home/ajg42/Downloads"
 mkdir -p "$src_dir"
 tarball="$src_dir/v$version.tar.gz"
 #-C "$my_dir/../.." -- I don't think we need this for git to find repo but I have it in case we need it
-git archive --format=tar.gz -o "$tarball" HEAD
+git -C "$my_dir/../.." archive --format=tar.gz -o "$tarball" HEAD
 sha256sum "$tarball" | awk '{print $1}' > "$tarball.sha256"
 sum="$(cat "$tarball.sha256")"
 

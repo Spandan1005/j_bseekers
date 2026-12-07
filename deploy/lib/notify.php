@@ -16,5 +16,5 @@ echo "status: {$resp['status']}, message: {$resp['message']}";
 
 if ($resp['status'] !== 'success')
 {
-    exit 1;
+    exit(1);
 }
