@@ -361,7 +361,7 @@ if ($popup_car) {
             <p>No recalls found</p>
             <?php endif; ?>
 	    <?php foreach ($recalls as $r): ?>
-	    <p><strong><?= htmlspecialchars($r['component']) ?></strong> - <?= date('m/d/Y', (int)$r['date']) ?></p>
+	    <p class="warning"><strong><?= htmlspecialchars($r['component']) ?></strong> - <?= date('m/d/Y', (int)$r['date']) ?></p>
             <p>Campaign: <?= htmlspecialchars($r['campaign']) ?></p>
             <p><?= htmlspecialchars($r['summary']) ?></p>
             <?php endforeach; ?>
@@ -371,7 +371,7 @@ if ($popup_car) {
             <p>No complaints found</p>
             <?php endif; ?>
             <?php foreach ($complaints as $c): ?>
-            <p><strong><?= htmlspecialchars($c['component']) ?></strong> - <?= date('m/d/Y', (int)$c['date']) ?></p>
+            <p class="warning"><strong><?= htmlspecialchars($c['component']) ?></strong> - <?= date('m/d/Y', (int)$c['date']) ?></p>
 	    <p><?= htmlspecialchars($c['summary']) ?></p>
             <?php endforeach; ?>
 
