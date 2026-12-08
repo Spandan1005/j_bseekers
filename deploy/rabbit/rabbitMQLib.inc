@@ -1,6 +1,6 @@
 <?php
 
-require_once('get_host_info.inc');
+require_once(__DIR__ . 'get_host_info.inc');
 
 //adding in a TLS block to encorporate tls stuff - SP 11/12
 function applyTls(array $params, $cert = null) {
