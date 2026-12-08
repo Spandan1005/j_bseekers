@@ -45,5 +45,6 @@ tar -xzf "$tarball" -C "$temp"
 rsync -rlptO --chmod=Dg+ws --delete --exclude-from="$exclude" "$temp"/ "$repo"/
 
 rm -rf "$temp"
+sudo /usr/bin/systemctl daemon-reload
 
 echo "install.sh: successful install of $(basename "$tarball") to $repo"
