@@ -218,8 +218,8 @@ if ($action === 'listings' && $searched) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reviews</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 <body>
 <main>
@@ -328,7 +328,7 @@ if ($action === 'listings' && $searched) {
     <p>No recalls found</p>
     <?php endif; ?>
     <?php foreach ($recalls as $r): ?>
-    <p><strong><?= htmlspecialchars($r['component']) ?></strong> - <?= date('m/d/Y', (int)$r['date']) ?></p>
+    <p class="warning"><strong><?= htmlspecialchars($r['component']) ?></strong> - <?= date('m/d/Y', (int)$r['date']) ?></p>
     <p>Campaign: <?= htmlspecialchars($r['campaign']) ?></p>
     <p><?= htmlspecialchars($r['summary']) ?></p>
     <?php endforeach; ?>
@@ -338,7 +338,7 @@ if ($action === 'listings' && $searched) {
     <p>No complaints found</p>
     <?php endif; ?>
     <?php foreach ($complaints as $c): ?>
-    <p><strong><?= htmlspecialchars($c['component']) ?></strong> - <?= date('m/d/Y', (int)$c['date']) ?></p>
+    <p class="warning"><strong><?= htmlspecialchars($c['component']) ?></strong> - <?= date('m/d/Y', (int)$c['date']) ?></p>
     <p><?= htmlspecialchars($c['summary']) ?></p>
     <?php endforeach; ?>
 <?php // search goes back to empty, but this keeps it populated ?>

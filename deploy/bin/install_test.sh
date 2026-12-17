@@ -46,8 +46,8 @@ tar -xvzf "$tarball" -C "$temp"
 
 echo "$temp created, $tarball expanded, $exclude found, $repo found, $repo_path found"
 
-#rsync -a --delete --exclude-from="$exclude" "$temp"/ "$repo"/
+# rsync -a --delete --exclude-from="$exclude" "$temp"/ "$repo"/
 
-#rm -rf "$temp"
+# rm -rf "$temp"
 
 echo "install.sh: successful install of $(basename "$tarball") to $repo"
