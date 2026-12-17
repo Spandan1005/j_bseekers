@@ -157,6 +157,12 @@ if (isset($_GET['year'])) {
 	$pick_year = (int)$_GET['year'];
 }
 
+// saves typed year after page reloads
+$year_value = '';
+if ($pick_year != 0) {
+	$year_value = $pick_year;
+}
+
 $pick_make = '';
 if (isset($_GET['make'])) {
 	$pick_make = trim($_GET['make']);
@@ -199,24 +205,22 @@ if ($action === 'view'|| $action === 'sell' || $action === 'edit_listing') { // 
 // dropdown lists for the add popup
 // in NHTSA's order: year, make model
 // each dropdown only loads once previous one has been selected 
-$years = [];
+// $years = []; not using 11.8
 $makes = [];
 $models = [];
 
 if ($action === 'add') {
-	$reply = send_request([ // all model years NHTSA has complaint data for (straight to Evans)
-		'type' => 'get_years',
-	]);
-	if (isset($reply['years'])) {
-		$years = $reply['years'];
-        }
-	if ($pick_year != 0) { // only lists makes that were available from selected year
+	// years wont be automatically requested anymore, must be typed first 11.8
+	if ($pick_year != 0) { // only lists makes that were available from typed year
 		$reply = send_request([ 
 			'type' => 'get_makes',
 			'year' => $pick_year,
 		]);
 		if (isset($reply['makes'])) {
 			$makes = $reply['makes'];
+		}
+		if (!$makes) { // if NHTSA doesn't have data for typed year
+			$msg = 'No makes found for ' . $pick_year . '. Check the year.';
 		}
 	}
 	if ($pick_year != 0 && $pick_make != '') { // models that exist for that year + make
@@ -265,10 +269,12 @@ if ($popup_car) {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Garage</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -309,16 +315,10 @@ if ($popup_car) {
     <input type="hidden" name="action" value="add" />
     <div>
       <label for="year">Year</label>
-      <select id="year" name="year" onchange="this.form.submit()">
-	<option value="">-- Pick a year --</option>
-	<?php foreach ($years as $y): ?>
-	  <?php if ($y == $pick_year): // keeps the picked year selected after reload ?>
-	    <option value="<?= htmlspecialchars($y) ?>" selected><?= htmlspecialchars($y) ?></option>
-          <?php else: ?>
-	    <option value="<?= htmlspecialchars($y) ?>"><?= htmlspecialchars($y) ?></option>
-          <?php endif; ?>
-	<?php endforeach; ?>
-      </select>
+      <?php // updated to type year instead of dropdown 11.8 ?>
+      <input type="number" id="year" name="year" min="1950" max="2027" placeholder="2022" value="<?= htmlspecialchars($year_value) ?>" />
+      <?php // submit button for year entry so makes load properly 11.8 ?>
+      <button type="submit">Find Makes</button>
     </div>
     <div>
       <label for="make">Make</label>
